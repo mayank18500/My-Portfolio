@@ -1,5 +1,20 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import {
+    Code2,
+    Container,
+    Cpu,
+    Database,
+    FileCode2,
+    GitBranch,
+    Layers,
+    LayoutTemplate,
+    Palette,
+    Server,
+    ShieldCheck,
+    Wrench,
+    type LucideIcon,
+} from 'lucide-react'
 
 interface FileDetail {
     filename: string
@@ -9,7 +24,7 @@ interface FileDetail {
 
 interface Skill {
     name: string
-    emoji: string
+    Icon: LucideIcon
     description: string
     tags: string[]
     files: {
@@ -19,18 +34,18 @@ interface Skill {
     }
 }
 
-const categories = [
-    { id: 'frontend', name: 'Frontend Arcana', emoji: '⚛️' },
-    { id: 'backend', name: 'Backend Alchemy', emoji: '🧪' },
-    { id: 'database', name: 'Database Runes', emoji: '📜' },
-    { id: 'tools', name: 'DevOps & Runes', emoji: '🛠️' },
+const categories: Array<{ id: string; name: string; Icon: LucideIcon }> = [
+    { id: 'frontend', name: 'Frontend', Icon: LayoutTemplate },
+    { id: 'backend', name: 'Backend & APIs', Icon: Server },
+    { id: 'database', name: 'Databases', Icon: Database },
+    { id: 'tools', name: 'DevOps & Tools', Icon: Wrench },
 ]
 
 const skillsData: Record<string, Skill[]> = {
     frontend: [
         {
             name: 'React',
-            emoji: '⚛️',
+            Icon: Code2,
             description: 'Mayank crafts fluid, performant client interfaces using React 18, optimizing component lifecycles, and managing side-effects using modular custom hook paradigms.',
             tags: ['UI Architecture', 'Concurrent Mode', 'Hooks'],
             files: {
@@ -53,7 +68,7 @@ const skillsData: Record<string, Skill[]> = {
         },
         {
             name: 'TypeScript',
-            emoji: '🔷',
+            Icon: FileCode2,
             description: 'Enforcing runtime safety, strict types, complex modular generics, and compiler verification rules across full-stack applications to avoid software regressions.',
             tags: ['Generics', 'Type Safety', 'Enterprise Design'],
             files: {
@@ -76,7 +91,7 @@ const skillsData: Record<string, Skill[]> = {
         },
         {
             name: 'Tailwind CSS',
-            emoji: '🎨',
+            Icon: Palette,
             description: 'Structuring responsive utility layouts, implementing harmonious typography, fluid dark modes, and dynamic, screen-scalable custom design components.',
             tags: ['Utility CSS', 'Dark Mode', 'Fluid Layouts'],
             files: {
@@ -101,7 +116,7 @@ const skillsData: Record<string, Skill[]> = {
     backend: [
         {
             name: 'Node.js',
-            emoji: '🟩',
+            Icon: Cpu,
             description: 'Building event-driven HTTP architectures, asynchronously streaming pipelines, executing multi-threaded tasks, and coordinating background subprocesses.',
             tags: ['Event Loop', 'Stream Pipelines', 'File I/O'],
             files: {
@@ -113,7 +128,7 @@ const skillsData: Record<string, Skill[]> = {
                 secondary: {
                     filename: 'eventEmitter.js',
                     language: 'javascript',
-                    code: `const EventEmitter = require('events');\n\nclass AlchemicalEmitter extends EventEmitter {}\n\nconst emitter = new AlchemicalEmitter();\nemitter.on('ignite', () => {\n  console.log('🔥 Runic alchemical emitter triggered!');\n});\n\nemitter.emit('ignite');`
+                    code: `const EventEmitter = require('events');\n\nclass TelemetryEmitter extends EventEmitter {}\n\nconst emitter = new TelemetryEmitter();\nemitter.on('ignite', () => {\n  console.log('Telemetry event triggered!');\n});\n\nemitter.emit('ignite');`
                 },
                 config: {
                     filename: 'package.json',
@@ -124,7 +139,7 @@ const skillsData: Record<string, Skill[]> = {
         },
         {
             name: 'Express',
-            emoji: '🚂',
+            Icon: Server,
             description: 'Architecting secure API routes, wiring rate-limiting policies, configuring middleware stacks, and wrapping controllers in error boundaries.',
             tags: ['REST APIs', 'Error Boundaries', 'Middleware'],
             files: {
@@ -147,7 +162,7 @@ const skillsData: Record<string, Skill[]> = {
         },
         {
             name: 'JWT & RBAC',
-            emoji: '🔐',
+            Icon: ShieldCheck,
             description: 'Enforcing stateless token sessions, parsing crypto payloads, setting up secure token cookies, and validating fine-grained authorization matrices.',
             tags: ['Cryptography', 'Access Control', 'API Security'],
             files: {
@@ -172,7 +187,7 @@ const skillsData: Record<string, Skill[]> = {
     database: [
         {
             name: 'PostgreSQL',
-            emoji: '🐘',
+            Icon: Database,
             description: 'Normalizing relational entities, indexing complex lookup fields, writing clean SQL transactions, and securing database constraints.',
             tags: ['SQL Transactions', 'Indexing Strategies', 'RDBMS'],
             files: {
@@ -195,7 +210,7 @@ const skillsData: Record<string, Skill[]> = {
         },
         {
             name: 'MongoDB',
-            emoji: '🍃',
+            Icon: Layers,
             description: 'Modeling dynamic document schemes, optimizing write/read parameters, and configuring heavy MongoDB aggregate operations for data extraction.',
             tags: ['Aggregations', 'Document Modeling', 'NoSQL scaling'],
             files: {
@@ -220,7 +235,7 @@ const skillsData: Record<string, Skill[]> = {
     tools: [
         {
             name: 'Docker',
-            emoji: '🐳',
+            Icon: Container,
             description: 'Writing minimal multi-stage image containers, managing environment logic isolation, and networking local docker containers for local replication.',
             tags: ['Multi-Stage', 'Image Optimization', 'Virtualization'],
             files: {
@@ -243,7 +258,7 @@ const skillsData: Record<string, Skill[]> = {
         },
         {
             name: 'Git & GitHub',
-            emoji: '🌿',
+            Icon: GitBranch,
             description: 'Resolving complex rebase operations, orchestrating feature branches, review standards, and deploying automated GitHub Actions workflows.',
             tags: ['CI/CD Actions', 'Rebasing', 'Branching Logic'],
             files: {
@@ -380,7 +395,7 @@ export default function Skills() {
 
                 {/* Custom Section Header */}
                 <div style={{ marginBottom: '4rem', textAlign: 'center', position: 'relative', zIndex: 2 }}>
-                    <p className="section-label" style={{ marginBottom: '0.5rem' }}>03. capabilities</p>
+                    <p className="section-label" style={{ marginBottom: '0.5rem' }}>02. technical stack</p>
                     <div className="section-divider" style={{ margin: '0 auto 1.5rem auto', maxWidth: '280px' }} />
                     <h2 style={{
                         fontFamily: 'var(--font-display)',
@@ -390,7 +405,7 @@ export default function Skills() {
                         fontStyle: 'italic',
                         letterSpacing: '0.01em'
                     }}>
-                        Codex of Engineering
+                        Technical Stack &amp; Craft
                     </h2>
                     <p style={{
                         fontFamily: 'var(--font-body)',
@@ -401,7 +416,7 @@ export default function Skills() {
                         lineHeight: 1.65,
                         fontWeight: 500
                     }}>
-                        Explore my interactive alchemical codex containing core engineering capabilities, technical mastery statistics, and live production code artifacts.
+                        Explore my core engineering stack, production architecture patterns, and real code samples.
                     </p>
                 </div>
 
@@ -432,6 +447,7 @@ export default function Skills() {
                         }}>
                             {categories.map((cat) => {
                                 const isActive = activeTab === cat.id
+                                const CatIcon = cat.Icon
                                 return (
                                     <button
                                         key={cat.id}
@@ -460,7 +476,7 @@ export default function Skills() {
                                             transition: 'all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)',
                                         }}
                                     >
-                                        <span style={{ fontSize: '1.05rem' }}>{cat.emoji}</span>
+                                        <CatIcon size={16} />
                                         {cat.name}
                                     </button>
                                 )
@@ -520,13 +536,14 @@ export default function Skills() {
                                                     height: '38px',
                                                     borderRadius: '50%',
                                                     background: isSelected ? 'var(--amber-pale)' : 'rgba(139, 80, 40, 0.06)',
-                                                    border: '1.5px solid var(--border)',
+                                                    border: '1.5px solid var(--border-amber)',
                                                     display: 'flex',
                                                     alignItems: 'center',
                                                     justifyContent: 'center',
+                                                    color: 'var(--amber)',
                                                     boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.05)'
                                                 }}>
-                                                    <span style={{ fontSize: '1.35rem' }}>{skill.emoji}</span>
+                                                    <skill.Icon size={18} />
                                                 </div>
                                                 <span style={{
                                                     fontFamily: 'var(--font-display)',
@@ -604,7 +621,7 @@ export default function Skills() {
                                     padding: '0.4rem 0.9rem',
                                     borderRadius: '100px'
                                 }}>
-                                    Active Spell
+                                    Production Ready
                                 </span>
                             </div>
 
@@ -691,7 +708,7 @@ export default function Skills() {
                                                             fontWeight: isActive ? 700 : 500
                                                         }}
                                                     >
-                                                        <span style={{ opacity: isActive ? 1 : 0.6 }}>🗎</span>
+                                                        <FileCode2 size={12} style={{ opacity: isActive ? 1 : 0.6 }} />
                                                         {file.filename}
                                                     </button>
                                                 )

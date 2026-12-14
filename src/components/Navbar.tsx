@@ -1,9 +1,17 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Menu } from 'lucide-react'
+import { Download, X, Menu } from 'lucide-react'
 
-const links = ['Home', 'About', 'Skills', 'Experience', 'Projects', 'Achievements', 'Contact']
-const sectionIds = ['home', 'about', 'skills', 'experience', 'projects', 'achievements', 'contact']
+const navItems = [
+    { label: 'Home', id: 'home' },
+    { label: 'About', id: 'about' },
+    { label: 'Skills', id: 'skills' },
+    { label: 'Experience', id: 'experience' },
+    { label: 'Projects', id: 'projects' },
+    { label: 'Achievements', id: 'achievements' },
+    { label: 'Live Stats', id: 'coding-matrix' },
+    { label: 'Contact', id: 'contact' },
+]
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false)
@@ -24,20 +32,19 @@ export default function Navbar() {
 
     useEffect(() => {
         const handleScrollActive = () => {
-            const scrollPos = window.scrollY + 120 // offset for navbar height
-            
-            // Check if we are near the bottom of the page
+            const scrollPos = window.scrollY + 120
+
             if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 50) {
                 setActiveSection('contact')
                 return
             }
 
-            for (let i = sectionIds.length - 1; i >= 0; i--) {
-                const id = sectionIds[i]
+            for (let i = navItems.length - 1; i >= 0; i--) {
+                const id = navItems[i].id
                 const el = document.getElementById(id)
                 if (el) {
                     const top = el.offsetTop
-                    if (scrollPos >= top - 20) { // small buffer
+                    if (scrollPos >= top - 20) {
                         setActiveSection(id)
                         break
                     }
@@ -45,8 +52,7 @@ export default function Navbar() {
             }
         }
         window.addEventListener('scroll', handleScrollActive)
-        
-        // Recalculate on initial load & layout shifts from lazy-loaded elements
+
         handleScrollActive()
         const t1 = setTimeout(handleScrollActive, 500)
         const t2 = setTimeout(handleScrollActive, 1500)
@@ -60,8 +66,7 @@ export default function Navbar() {
         }
     }, [])
 
-    const handleNavClick = (section: string) => {
-        const id = section.toLowerCase()
+    const handleNavClick = (id: string) => {
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
         setMenuOpen(false)
         setActiveSection(id)
@@ -75,7 +80,7 @@ export default function Navbar() {
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 style={{
                     position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000,
-                    padding: '1rem 2.5rem',
+                    padding: '0.9rem 2.25rem',
                     display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                     background: scrolled || menuOpen
                         ? 'var(--bg-card)'
@@ -107,34 +112,34 @@ export default function Navbar() {
                 </motion.div>
 
                 {/* Desktop Links */}
-                <div className="nav-desktop-links" style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
-                    {links.map((link, i) => {
-                        const isActive = activeSection === link.toLowerCase()
+                <div className="nav-desktop-links" style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
+                    {navItems.map((item, i) => {
+                        const isActive = activeSection === item.id
                         return (
                             <motion.button
-                                key={link}
+                                key={item.id}
                                 initial={{ opacity: 0, y: -10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.08 * i, duration: 0.4 }}
-                                onClick={() => handleNavClick(link)}
+                                transition={{ delay: 0.06 * i, duration: 0.4 }}
+                                onClick={() => handleNavClick(item.id)}
                                 style={{
                                     background: 'none', border: 'none',
-                                    color: isActive 
-                                        ? 'var(--amber)' 
+                                    color: isActive
+                                        ? 'var(--amber)'
                                         : (scrolled || menuOpen ? 'var(--text-secondary)' : '#faf5e9'),
                                     fontFamily: 'var(--font-body)',
-                                    fontSize: '0.85rem',
+                                    fontSize: '0.84rem',
                                     fontWeight: isActive ? 600 : 500,
-                                    letterSpacing: '0.03em',
+                                    letterSpacing: '0.02em',
                                     cursor: 'pointer',
                                     position: 'relative',
                                     transition: 'color 0.3s ease',
                                     padding: '0.25rem 0',
+                                    whiteSpace: 'nowrap',
                                 }}
                                 whileHover={{ color: 'var(--amber)' }}
                             >
-                                {link}
-                                {/* Active underline */}
+                                {item.label}
                                 {isActive && (
                                     <motion.div
                                         layoutId="nav-underline"
@@ -152,15 +157,22 @@ export default function Navbar() {
 
                     {/* Resume CTA */}
                     <motion.a
-                        href="/Resume.pdf"
-                        download
+                        href="/Mayank_Kumar_Resume.pdf"
+                        download="Mayank_Kumar_Resume.pdf"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        transition={{ delay: 0.7 }}
+                        transition={{ delay: 0.6 }}
                         className="btn-primary"
-                        style={{ padding: '0.5rem 1.2rem', fontSize: '0.8rem' }}
+                        style={{
+                            padding: '0.5rem 1.05rem',
+                            fontSize: '0.78rem',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.4rem',
+                            whiteSpace: 'nowrap',
+                        }}
                     >
-                        Resume
+                        <Download size={13} /> Resume
                     </motion.a>
                 </div>
 
@@ -200,22 +212,22 @@ export default function Navbar() {
                             gap: '0', borderTop: '1px solid var(--border)',
                         }}
                     >
-                        {links.map((link, i) => {
-                            const isActive = activeSection === link.toLowerCase()
+                        {navItems.map((item, i) => {
+                            const isActive = activeSection === item.id
                             return (
                                 <motion.button
-                                    key={link}
+                                    key={item.id}
                                     initial={{ opacity: 0, x: -30 }}
                                     animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: i * 0.06, duration: 0.35 }}
-                                    onClick={() => handleNavClick(link)}
+                                    transition={{ delay: i * 0.05, duration: 0.35 }}
+                                    onClick={() => handleNavClick(item.id)}
                                     style={{
                                         background: isActive ? 'rgba(200, 118, 42, 0.08)' : 'none',
-                                        border: 'none', width: '100%', padding: '1rem 2.5rem',
+                                        border: 'none', width: '100%', padding: '0.9rem 2.5rem',
                                         color: isActive ? 'var(--amber)' : 'var(--text-secondary)',
                                         fontFamily: 'var(--font-body)', fontSize: '1rem',
                                         fontWeight: isActive ? 600 : 400,
-                                        letterSpacing: '0.05em', cursor: 'pointer',
+                                        letterSpacing: '0.04em', cursor: 'pointer',
                                         textAlign: 'left',
                                         borderBottom: '1px solid var(--border)',
                                         borderLeft: isActive ? '3px solid var(--amber)' : '3px solid transparent',
@@ -224,12 +236,19 @@ export default function Navbar() {
                                     whileHover={{ color: 'var(--amber)', backgroundColor: 'rgba(200, 118, 42, 0.05)' }}
                                     whileTap={{ scale: 0.97 }}
                                 >
-                                    {link}
+                                    {item.label}
                                 </motion.button>
                             )
                         })}
-                        <div style={{ marginTop: '2rem', padding: '1.5rem' }}>
-                            <a href="/Resume.pdf" download className="btn-primary">Download Resume</a>
+                        <div style={{ marginTop: '1.5rem', padding: '1rem' }}>
+                            <a
+                                href="/Mayank_Kumar_Resume.pdf"
+                                download="Mayank_Kumar_Resume.pdf"
+                                className="btn-primary"
+                                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
+                            >
+                                <Download size={15} /> Download Resume
+                            </a>
                         </div>
                     </motion.div>
                 )}

@@ -1,47 +1,48 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { BookOpen, Briefcase, Container, Cpu, FileCode2, Layers, ShieldCheck, type LucideIcon } from 'lucide-react'
 
-interface RuneDetail {
+interface PillarDetail {
     id: string
     name: string
-    emoji: string
-    aura: string
+    Icon: LucideIcon
+    metric: string
     description: string
-    incantation: string
+    snippet: string
 }
 
-const runesData: RuneDetail[] = [
+const pillarsData: PillarDetail[] = [
     {
         id: 'clean',
-        name: 'Rune of Clean Code',
-        emoji: '📜',
-        aura: 'Maintainability +92%',
-        description: 'Writing readable, self-documenting, and type-safe architectures. Ensuring modular codebases that remain highly maintainable over multi-developer lifecycles.',
-        incantation: 'type ReadonlyDeep<T> = { readonly [P in keyof T]: ... }'
+        name: 'Clean & Type-Safe Code',
+        Icon: FileCode2,
+        metric: 'Maintainable Architecture',
+        description: 'Writing readable, self-documenting, and type-safe TypeScript & React codebases designed for multi-developer teams and long-term maintainability.',
+        snippet: 'type ReadonlyDeep<T> = { readonly [P in keyof T]: ... }'
     },
     {
         id: 'design',
-        name: 'Rune of System Design',
-        emoji: '⚙️',
-        aura: 'Performance +88%',
-        description: 'Orchestrating component hierarchies, robust state flows, database indexing models, and async event channels for highly performant and scalable products.',
-        incantation: 'asyncHandler(async (req, res) => { ... })'
+        name: 'System & API Design',
+        Icon: Cpu,
+        metric: 'Low-Latency Backends',
+        description: 'Designing modular REST APIs, database indexing strategies (PostgreSQL & MongoDB), and clean state flows for fast, scalable web applications.',
+        snippet: 'asyncHandler(async (req, res) => { ... })'
     },
     {
         id: 'security',
-        name: 'Rune of Secured Access',
-        emoji: '🔐',
-        aura: 'Robustness +90%',
-        description: 'Enforcing bulletproof JWT authorization stacks, precise Role-Based Access Controls (RBAC), and crypto payload verification to safeguard client nodes.',
-        incantation: 'authorize(allowedRoles: Role[]) => (req, res) => ...'
+        name: 'Security & Access Control',
+        Icon: ShieldCheck,
+        metric: 'JWT · RBAC · Rate Limits',
+        description: 'Implementing hardened JWT authentication, Role-Based Access Control (RBAC), Helmet headers, and Arcjet rate limiting to protect production endpoints.',
+        snippet: 'authorize(allowedRoles: Role[]) => (req, res) => ...'
     },
     {
         id: 'orchestration',
-        name: 'Rune of Orchestration',
-        emoji: '🐳',
-        aura: 'Efficiency +82%',
-        description: 'Containerizing local runtimes with Docker, deploying isolated compose networks, and packaging automated git workflows for fluid continuous delivery.',
-        incantation: 'FROM node:20-alpine AS builder ... EXPOSE 3000'
+        name: 'Docker & Delivery',
+        Icon: Container,
+        metric: 'Reproducible Builds',
+        description: 'Containerizing services with multi-stage Dockerfiles, managing compose networks, and automating CI/CD workflows via GitHub Actions.',
+        snippet: 'FROM node:20-alpine AS builder ... EXPOSE 3000'
     }
 ]
 
@@ -106,7 +107,7 @@ const CornerOrnaments = () => (
 
 export default function About() {
     const [activeTab, setActiveTab] = useState<'narrative' | 'affiliations' | 'runes'>('narrative')
-    const [selectedRune, setSelectedRune] = useState<RuneDetail>(runesData[0])
+    const [selectedRune, setSelectedRune] = useState<PillarDetail>(pillarsData[0])
 
     const containerVariants = {
         hidden: { opacity: 0, y: 15 },
@@ -141,7 +142,7 @@ export default function About() {
                 
                 {/* Custom Section Header */}
                 <div style={{ marginBottom: '4rem', textAlign: 'center', position: 'relative', zIndex: 2 }}>
-                    <p className="section-label" style={{ marginBottom: '0.5rem' }}>01. chronicles</p>
+                    <p className="section-label" style={{ marginBottom: '0.5rem' }}>01. about me</p>
                     <div className="section-divider" style={{ margin: '0 auto 1.5rem auto', maxWidth: '280px' }} />
                     <h2 style={{
                         fontFamily: 'var(--font-display)',
@@ -151,7 +152,7 @@ export default function About() {
                         fontStyle: 'italic',
                         letterSpacing: '0.01em'
                     }}>
-                        Monograph of the Constructor
+                        Engineering Profile
                     </h2>
                     <p style={{
                         fontFamily: 'var(--font-body)',
@@ -162,7 +163,7 @@ export default function About() {
                         lineHeight: 1.65,
                         fontWeight: 500
                     }}>
-                        Deciphering the alchemical journey, structural affiliations, and core runic traits that govern my full-stack engineering practices.
+                        Full-stack software engineer focused on scalable backend APIs, clean React interfaces, and algorithmic problem solving.
                     </p>
                 </div>
 
@@ -250,15 +251,15 @@ export default function About() {
                                     fontWeight: 800,
                                     marginBottom: '0.2rem'
                                 }}>
-                                    Vital Registry
+                                    Profile Snapshot
                                 </h4>
                                 
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                                     {[
                                         { label: 'Name', val: 'Mayank Kumar' },
-                                        { label: 'Class', val: 'Arch-Constructor' },
-                                        { label: 'Affiliation', val: 'IQVenus Technologies (Intern)' },
-                                        { label: 'Core Aura', val: 'MERN & REST Architect' },
+                                        { label: 'Role', val: 'Full-Stack SDE' },
+                                        { label: 'Experience', val: 'IQVenus Technologies (Intern)' },
+                                        { label: 'Core Stack', val: 'MERN · TypeScript · SQL' },
                                     ].map((stat, idx) => (
                                         <div key={idx} style={{
                                             display: 'flex',
@@ -277,8 +278,8 @@ export default function About() {
                                                 letterSpacing: '0.04em'
                                             }}>{stat.label}</span>
                                             <span style={{
-                                                fontFamily: stat.label === 'Class' || stat.label === 'Name' ? 'var(--font-display)' : 'inherit',
-                                                fontStyle: stat.label === 'Class' ? 'italic' : 'normal',
+                                                fontFamily: stat.label === 'Role' || stat.label === 'Name' ? 'var(--font-display)' : 'inherit',
+                                                fontStyle: stat.label === 'Role' ? 'italic' : 'normal',
                                                 fontWeight: stat.label === 'Name' ? 800 : 600,
                                             }}>{stat.val}</span>
                                         </div>
@@ -310,15 +311,16 @@ export default function About() {
                             }}
                         >
                             {[
-                                { id: 'narrative', label: 'The Narrative', emoji: '📜' },
-                                { id: 'affiliations', label: 'Milestones', emoji: '🛡️' },
-                                { id: 'runes', label: 'Runic Essences', emoji: '🔮' },
+                                { id: 'narrative', label: 'Overview', Icon: BookOpen },
+                                { id: 'affiliations', label: 'Experience', Icon: Briefcase },
+                                { id: 'runes', label: 'Core Pillars', Icon: Layers },
                             ].map((tab) => {
                                 const isActive = activeTab === tab.id
+                                const TabIcon = tab.Icon
                                 return (
                                     <button
                                         key={tab.id}
-                                        onClick={() => setActiveTab(tab.id as any)}
+                                        onClick={() => setActiveTab(tab.id as 'narrative' | 'affiliations' | 'runes')}
                                         className="parchment-tag"
                                         style={{
                                             flex: 1,
@@ -343,7 +345,7 @@ export default function About() {
                                             transition: 'all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)',
                                         }}
                                     >
-                                        <span style={{ fontSize: '1rem' }}>{tab.emoji}</span>
+                                        <TabIcon size={15} />
                                         {tab.label}
                                     </button>
                                 )
@@ -391,7 +393,7 @@ export default function About() {
                                                 paddingBottom: '0.6rem',
                                                 marginBottom: '0.4rem'
                                             }}>
-                                                Deciphering the Intent
+                                                Engineering Focus
                                             </h3>
                                             
                                             <p 
@@ -415,7 +417,7 @@ export default function About() {
                                                     marginTop: '0.2rem',
                                                     textShadow: '2px 2px 0 rgba(200, 118, 42, 0.1)'
                                                 }}>I</span>
-                                                'm a <strong>full-stack developer</strong> who thrives on turning complex computational puzzles into elegant, high-throughput software architectures. Currently channeling engineering assets at <strong>IQVenus Technologies</strong>, building, tuning, and deploying production components that empower real-world systems.
+                                                'm a <strong>Full-Stack Software Developer</strong> who enjoys turning complex engineering problems into clean, high-throughput software. Most recently at <strong>IQVenus Technologies</strong>, I built, optimized, and shipped production MERN features end-to-end.
                                             </p>
                                             
                                             <p 
@@ -428,10 +430,10 @@ export default function About() {
                                                     margin: 0
                                                 }}
                                             >
-                                                My core mastery scales across the <strong>MERN ecosystem</strong> — architecting secure APIs, integrating crypto authorization locks (JWT/RBAC), modeling data pipelines, and containerizing runtimes. I believe software engineering is the ultimate modern alchemy: transforming digital logic into robust client assets.
+                                                My core expertise spans the <strong>MERN &amp; TypeScript ecosystem</strong> — designing secure REST APIs, implementing JWT/RBAC authorization, optimizing SQL &amp; NoSQL queries, and containerizing services with Docker. Alongside product engineering, I lead technical teams at IIC and compete regularly in national hackathons and collegiate CP contests.
                                             </p>
 
-                                            {/* Alchemical Quote Banner */}
+                                            {/* Engineering Principle Quote */}
                                             <div style={{
                                                 background: 'rgba(200, 118, 42, 0.05)',
                                                 borderLeft: '4px solid var(--amber)',
@@ -444,7 +446,7 @@ export default function About() {
                                                 color: 'var(--text-secondary)',
                                                 lineHeight: 1.5
                                             }}>
-                                                "Code is not merely instructions for a compiler; it is an architectural transcription of intention designed to orchestrate computing engines."
+                                                "Good software is simple to reason about, fast under load, and built with security and maintainability from day one."
                                             </div>
                                         </div>
                                     )}
@@ -462,7 +464,7 @@ export default function About() {
                                                 paddingBottom: '0.6rem',
                                                 marginBottom: '0.4rem'
                                             }}>
-                                                Professional Affiliations
+                                                Professional Timeline
                                             </h3>
 
                                             <div style={{
@@ -473,9 +475,8 @@ export default function About() {
                                                 paddingLeft: '1.75rem',
                                                 borderLeft: '2px solid rgba(139, 80, 40, 0.15)'
                                             }}>
-                                                {/* Node 1: IQApex Labs */}
+                                                {/* Node 1: IQVenus */}
                                                 <div style={{ position: 'relative' }}>
-                                                    {/* Timeline node star icon */}
                                                     <span style={{
                                                         position: 'absolute',
                                                         left: 'calc(-1.75rem - 6.5px)',
@@ -494,20 +495,19 @@ export default function About() {
                                                             IQVenus Technologies
                                                         </h4>
                                                         <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--amber)', background: 'rgba(200,118,42,0.08)', padding: '0.2rem 0.6rem', borderRadius: '100px', fontWeight: 700 }}>
-                                                            Current Pact
+                                                            Internship
                                                         </span>
                                                     </div>
                                                     <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--text-muted)', margin: '0.2rem 0 0.5rem 0', fontWeight: 700 }}>
-                                                        SDE Intern · 9th Jan – 9th May
+                                                        SDE Intern · Jan – May
                                                     </p>
                                                     <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
-                                                        Forging high-performance client nodes, managing structured databases, securing backends via rigorous REST API architectures, and engineering user components that meet production compliance standards.
+                                                        Built production React interfaces, optimized SQL &amp; MongoDB queries, and secured backend REST APIs with JWT authentication and RBAC.
                                                     </p>
                                                 </div>
 
-                                                {/* Node 2: Freelance Guild */}
+                                                {/* Node 2: IIC Technical Head */}
                                                 <div style={{ position: 'relative' }}>
-                                                    {/* Timeline node star icon */}
                                                     <span style={{
                                                         position: 'absolute',
                                                         left: 'calc(-1.75rem - 6.5px)',
@@ -522,17 +522,17 @@ export default function About() {
                                                     
                                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.25rem' }}>
                                                         <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 800, color: 'var(--brown-dark)', margin: 0 }}>
-                                                            The Freelance Guild
+                                                            Institution&apos;s Innovation Council (IIC)
                                                         </h4>
                                                         <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--text-muted)', background: 'rgba(139,80,40,0.06)', padding: '0.2rem 0.6rem', borderRadius: '100px', fontWeight: 700 }}>
-                                                            Constructs
+                                                            Leadership
                                                         </span>
                                                     </div>
                                                     <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--text-muted)', margin: '0.2rem 0 0.5rem 0', fontWeight: 700 }}>
-                                                        Independent Developer & Creator
+                                                        Technical Head · Jan 2026 – Present
                                                     </p>
                                                     <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
-                                                        Consulting directly with clients to wire secure relational datastores, model responsive landing pages, deploy containerized configurations, and supply clean production source codes.
+                                                        Leading a 6-member engineering team, enforcing PR code reviews, mentoring React/Node developers, and running IIC&apos;s competitive programming group.
                                                     </p>
                                                 </div>
                                             </div>
@@ -551,32 +551,33 @@ export default function About() {
                                                     color: 'var(--brown-dark)',
                                                     margin: 0
                                                 }}>
-                                                    Runic Essences
+                                                    Core Engineering Pillars
                                                 </h3>
                                                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--amber)', fontWeight: 800 }}>
-                                                    Interactive Grid
+                                                    Select Pillar
                                                 </span>
                                             </div>
 
-                                            {/* Rune Stone Selector Buttons */}
+                                            {/* Pillar Selector Buttons */}
                                             <div style={{
                                                 display: 'grid',
                                                 gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))',
                                                 gap: '0.75rem'
                                             }} className="skills-grid">
-                                                {runesData.map((rune) => {
-                                                    const isSelected = selectedRune.id === rune.id
+                                                {pillarsData.map((pillar) => {
+                                                    const isSelected = selectedRune.id === pillar.id
+                                                    const PillarIcon = pillar.Icon
                                                     return (
                                                         <motion.button
-                                                            key={rune.id}
-                                                            onClick={() => setSelectedRune(rune)}
+                                                            key={pillar.id}
+                                                            onClick={() => setSelectedRune(pillar)}
                                                             whileHover={{ scale: 1.04 }}
                                                             whileTap={{ scale: 0.96 }}
                                                             style={{
                                                                 display: 'flex',
                                                                 flexDirection: 'column',
                                                                 alignItems: 'center',
-                                                                gap: '0.4rem',
+                                                                gap: '0.45rem',
                                                                 padding: '0.9rem 0.5rem',
                                                                 background: isSelected ? 'var(--bg-cream)' : 'var(--bg-card)',
                                                                 border: isSelected ? '2px solid var(--amber)' : '1.5px solid var(--border)',
@@ -588,7 +589,19 @@ export default function About() {
                                                                 transition: 'border-color 0.25s, background-color 0.25s',
                                                             }}
                                                         >
-                                                            <span style={{ fontSize: '1.6rem', filter: isSelected ? 'drop-shadow(0 0 4px var(--amber-glow))' : 'none' }}>{rune.emoji}</span>
+                                                            <div style={{
+                                                                width: '32px',
+                                                                height: '32px',
+                                                                borderRadius: '8px',
+                                                                background: 'var(--amber-pale)',
+                                                                border: '1px solid var(--border-amber)',
+                                                                display: 'flex',
+                                                                alignItems: 'center',
+                                                                justifyContent: 'center',
+                                                                color: 'var(--amber)',
+                                                            }}>
+                                                                <PillarIcon size={17} />
+                                                            </div>
                                                             <span style={{
                                                                 fontFamily: 'var(--font-mono)',
                                                                 fontSize: '0.65rem',
@@ -596,13 +609,13 @@ export default function About() {
                                                                 color: isSelected ? 'var(--amber)' : 'var(--text-secondary)',
                                                                 textAlign: 'center',
                                                                 lineHeight: 1.2
-                                                            }}>{rune.name.replace('Rune of ', '')}</span>
+                                                            }}>{pillar.name}</span>
                                                         </motion.button>
                                                     )
                                                 })}
                                             </div>
 
-                                            {/* Selected Rune Arcane Details Screen */}
+                                            {/* Selected Pillar Details */}
                                             <AnimatePresence mode="wait">
                                                 <motion.div
                                                     key={selectedRune.id}
@@ -650,7 +663,7 @@ export default function About() {
                                                             fontWeight: 700,
                                                             whiteSpace: 'nowrap'
                                                         }}>
-                                                            {selectedRune.aura}
+                                                            {selectedRune.metric}
                                                         </span>
                                                     </div>
                                                     
@@ -673,8 +686,8 @@ export default function About() {
                                                         boxSizing: 'border-box',
                                                         minWidth: 0
                                                     }}>
-                                                        <span style={{ color: 'var(--text-light)', marginRight: '0.5rem', userSelect: 'none' }}>✦ incantation:</span>
-                                                        {selectedRune.incantation}
+                                                        <span style={{ color: 'var(--text-light)', marginRight: '0.5rem', userSelect: 'none' }}>▸ pattern:</span>
+                                                        {selectedRune.snippet}
                                                     </div>
                                                 </motion.div>
                                             </AnimatePresence>

@@ -12,6 +12,7 @@ const Skills = lazy(() => import('./components/Skills'))
 const Experience = lazy(() => import('./components/Experience'))
 const Projects = lazy(() => import('./components/Projects'))
 const Achievements = lazy(() => import('./components/Achievements'))
+const CodingMatrix = lazy(() => import('./components/CodingMatrix'))
 const Contact = lazy(() => import('./components/Contact'))
 const ParticleFooter = lazy(() => import('./components/ParticleFooter'))
 
@@ -52,6 +53,9 @@ export default function App() {
         </Suspense>
         <Suspense fallback={<SectionFallback />}>
           <Achievements />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <CodingMatrix />
         </Suspense>
         <Suspense fallback={<SectionFallback />}>
           <Contact />

@@ -484,13 +484,13 @@ export default function Projects() {
                     transition={{ duration: 0.6 }}
                     style={{ marginBottom: '3rem' }}
                 >
-                    <p className="section-label" style={{ marginBottom: '0.5rem' }}>05. projects</p>
+                    <p className="section-label" style={{ marginBottom: '0.5rem' }}>04. projects</p>
                     <div className="section-divider" />
                     <h2 className="heading-lg" style={{
                         color: 'var(--brown-dark)', fontStyle: 'italic',
                         marginTop: '1rem', marginBottom: '1.5rem',
                     }}>
-                        The Arcane Codex
+                        Selected Projects
                     </h2>
                 </motion.div>
 
@@ -993,10 +993,12 @@ export default function Projects() {
                                                     ))}
                                                 </div>
 
-                                                <div style={{ display: 'flex', gap: '1rem' }}>
-                                                    {/* <a href={activeProject.github} target="_blank" rel="noreferrer" className="parchment-scroll-btn" style={{ fontSize: '0.82rem', padding: '0.6rem 1.2rem', gap: '0.4rem' }}>
-                                                        <Github size={14} /> Repository
-                                                    </a> */}
+                                                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                                                    {activeProject.github && (
+                                                        <a href={activeProject.github} target="_blank" rel="noreferrer" className="parchment-scroll-btn" style={{ fontSize: '0.82rem', padding: '0.6rem 1.2rem', gap: '0.4rem' }}>
+                                                            <Github size={14} /> GitHub
+                                                        </a>
+                                                    )}
                                                     {activeProject.live && activeProject.live !== '#' && (
                                                         <a href={activeProject.live} target="_blank" rel="noreferrer" className="parchment-scroll-btn" style={{ fontSize: '0.82rem', padding: '0.6rem 1.2rem', gap: '0.4rem' }}>
                                                             <ExternalLink size={14} /> Live View

@@ -1,123 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-
-/*
-const ROLES = [
-    'Full-Stack Developer',
-    'MERN Stack Engineer',
-    'API Architect',
-    'React Specialist',
-    'Backend Builder',
-]
-
-// Tech logos floating in orbit
-const TECH_LOGOS = [
-    { label: 'React', emoji: '⚛️', color: '#61dafb' },
-    { label: 'Node.js', emoji: '🟩', color: '#68a063' },
-    { label: 'MongoDB', emoji: '🍃', color: '#4db33d' },
-    { label: 'TypeScript', emoji: '🔷', color: '#3178c6' },
-    { label: 'PostgreSQL', emoji: '🐘', color: '#336791' },
-    { label: 'Docker', emoji: '🐳', color: '#2496ed' },
-]
-
-function TypingText() {
-    const [roleIdx, setRoleIdx] = useState(0)
-    const [displayed, setDisplayed] = useState('')
-    const [typing, setTyping] = useState(true)
-
-    useEffect(() => {
-        const target = ROLES[roleIdx]
-        if (typing) {
-            if (displayed.length < target.length) {
-                const t = setTimeout(() => setDisplayed(target.slice(0, displayed.length + 1)), 65)
-                return () => clearTimeout(t)
-            } else {
-                const t = setTimeout(() => setTyping(false), 2200)
-                return () => clearTimeout(t)
-            }
-        } else {
-            if (displayed.length > 0) {
-                const t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 38)
-                return () => clearTimeout(t)
-            } else {
-                setRoleIdx(i => (i + 1) % ROLES.length)
-                setTyping(true)
-            }
-        }
-    }, [displayed, typing, roleIdx])
-
-    return (
-        <span style={{ color: 'var(--amber)', fontWeight: 600 }}>
-            {displayed}
-            <motion.span
-                animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 0.9, repeat: Infinity }}
-                style={{
-                    display: 'inline-block', width: 2, height: '1em',
-                    background: 'var(--amber)', marginLeft: 3,
-                    verticalAlign: 'text-bottom', borderRadius: 1,
-                }}
-            />
-        </span>
-    )
-}
-
-// Individual orbiting logo
-function OrbitLogo({
-    logo,
-    index,
-    total,
-}: {
-    logo: typeof TECH_LOGOS[0]
-    index: number
-    total: number
-}) {
-    const angle = (index / total) * 360
-    const duration = 14 + index * 1.5
-    const orbitRadius = 165
-
-    return (
-        <motion.div
-            style={{
-                position: 'absolute',
-                top: '50%',
-                left: '50%',
-                width: 48,
-                height: 48,
-                marginLeft: -24,
-                marginTop: -24,
-                transformOrigin: `${orbitRadius}px 0px`,
-            }}
-            animate={{ rotate: 360 }}
-            initial={{ rotate: angle }}
-            transition={{ duration, repeat: Infinity, ease: 'linear' }}
-        >
-            <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration, repeat: Infinity, ease: 'linear' }}
-                whileHover={{ scale: 1.25 }}
-                style={{
-                    width: 48,
-                    height: 48,
-                    borderRadius: '50%',
-                    background: 'rgba(250, 245, 233, 0.95)',
-                    border: `2px solid ${logo.color}50`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '1.25rem',
-                    boxShadow: `0 4px 16px rgba(0,0,0,0.1), 0 0 12px ${logo.color}30`,
-                    backdropFilter: 'blur(4px)',
-                    cursor: 'default',
-                }}
-                title={logo.label}
-            >
-                {logo.emoji}
-            </motion.div>
-        </motion.div>
-    )
-}
-*/
+import { ArrowRight, BarChart3, Download, Github, Linkedin, Mail } from 'lucide-react'
 
 const firstNameContainer = {
     hidden: { opacity: 0 },
@@ -157,9 +40,9 @@ const letterAnim = {
 
 const ROLES = [
     'SDE Intern @ IQVenus Technologies',
-    'FullStack Developer',
-    'MERN Stack Engineer',
-    'React & Node Specialist',
+    'Full-Stack Software Engineer',
+    'MERN & TypeScript Developer',
+    'Competitive Programmer',
 ]
 
 function TypingText() {
@@ -171,21 +54,21 @@ function TypingText() {
         const target = ROLES[roleIdx]
         if (typing) {
             if (displayed.length < target.length) {
-                const t = setTimeout(() => setDisplayed(target.slice(0, displayed.length + 1)), 60)
-                return () => clearTimeout(t)
-            } else {
-                const t = setTimeout(() => setTyping(false), 2000)
+                const t = setTimeout(() => setDisplayed(target.slice(0, displayed.length + 1)), 55)
                 return () => clearTimeout(t)
             }
-        } else {
-            if (displayed.length > 0) {
-                const t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 30)
-                return () => clearTimeout(t)
-            } else {
-                setRoleIdx(i => (i + 1) % ROLES.length)
-                setTyping(true)
-            }
+            const t = setTimeout(() => setTyping(false), 2000)
+            return () => clearTimeout(t)
         }
+        if (displayed.length > 0) {
+            const t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 28)
+            return () => clearTimeout(t)
+        }
+        const t = setTimeout(() => {
+            setRoleIdx(i => (i + 1) % ROLES.length)
+            setTyping(true)
+        }, 120)
+        return () => clearTimeout(t)
     }, [displayed, typing, roleIdx])
 
     return (
@@ -209,6 +92,13 @@ function TypingText() {
     )
 }
 
+const QUICK_HIGHLIGHTS = [
+    'SDE Intern @ IQVenus',
+    '2× National Hackathon Finalist',
+    'CEMK CP Rank #8',
+    'JU CP Finalist',
+]
+
 export default function Hero() {
     const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
 
@@ -221,8 +111,8 @@ export default function Hero() {
     const bgX = (mousePos.x / (window.innerWidth || 1) - 0.5) * 12
     const bgY = (mousePos.y / (window.innerHeight || 1) - 0.5) * 8
 
-    const firstName = "Mayank".split("");
-    const lastName = "Kumar".split("");
+    const firstName = 'Mayank'.split('')
+    const lastName = 'Kumar'.split('')
 
     return (
         <section
@@ -235,24 +125,9 @@ export default function Hero() {
                 justifyContent: 'center',
                 position: 'relative',
                 overflow: 'hidden',
-                padding: '6rem 2rem 0rem',
+                padding: '6.5rem 2rem 3rem',
             }}
         >
-            {/* Hanging scroll at the top-left */}
-            <div className="hero-corner-scroll-top">
-                <img src="/Design/d7.svg" alt="Hanging Scroll" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-            </div>
-
-            {/* Bottom-left rolled scroll */}
-            <div className="hero-corner-scroll-bottom-l">
-                <img src="/Design/d7.svg" alt="Rolled Scroll" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-            </div>
-
-            {/* Bottom-right rolled scroll */}
-            <div className="hero-corner-scroll-bottom-r">
-                <img src="/Design/d7.svg" alt="Rolled Scroll" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-            </div>
-
             {/* Ambient warm lighting */}
             <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 0, pointerEvents: 'none' }}>
                 <motion.div
@@ -276,18 +151,20 @@ export default function Hero() {
             </div>
 
             {/* Content Container */}
-            <div style={{
-                position: 'relative',
-                zIndex: 2,
-                maxWidth: '1200px',
-                width: '100%',
-                display: 'grid',
-                gridTemplateColumns: '1fr 1.2fr',
-                gap: '4rem',
-                alignItems: 'center',
-            }} className="featured-project-grid">
-
-                {/* Left Column: Mayank's photo & floating tech badges embedded on the celestial summons */}
+            <div
+                style={{
+                    position: 'relative',
+                    zIndex: 2,
+                    maxWidth: '1200px',
+                    width: '100%',
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1.25fr',
+                    gap: '4rem',
+                    alignItems: 'center',
+                }}
+                className="featured-project-grid"
+            >
+                {/* Left Column: Portrait Frame */}
                 <motion.div
                     initial={{ opacity: 0, x: -50 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -368,12 +245,12 @@ export default function Hero() {
                                     objectFit: 'contain',
                                     position: 'relative',
                                     zIndex: 2,
-                                    transform: 'scale(1.2) translateY(-7%)', // slightly zoomed and shifted up for dramatic focus
+                                    transform: 'scale(1.2) translateY(-7%)',
                                 }}
                             />
                         </div>
 
-                        {/* Outer locked magic circle runes: Blue Express, Cyan React, Green MongoDB, Yellow Node */}
+                        {/* Outer locked magic circle runes */}
                         <div style={{
                             position: 'absolute',
                             width: '100%',
@@ -384,12 +261,11 @@ export default function Hero() {
                             pointerEvents: 'none',
                             zIndex: 6
                         }}>
-                            {/* Emblem 1: Blue Express (top-left) */}
                             <div className="portal-rune portal-rune-1" style={{ animation: 'rotate-counter-clockwise 50s linear infinite' }}>
                                 <div className="float-rune-1" style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                     <img
                                         src="/Design/d4.svg"
-                                        alt="Blue Express"
+                                        alt="Express Emblem"
                                         style={{
                                             width: '100%',
                                             height: '100%',
@@ -400,12 +276,11 @@ export default function Hero() {
                                 </div>
                             </div>
 
-                            {/* Emblem 2: Green MongoDB (bottom-left) */}
                             <div className="portal-rune portal-rune-2" style={{ animation: 'rotate-counter-clockwise 50s linear infinite' }}>
                                 <div className="float-rune-2" style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                     <img
                                         src="/Design/d5.svg"
-                                        alt="Green MongoDB"
+                                        alt="MongoDB Emblem"
                                         style={{
                                             width: '100%',
                                             height: '100%',
@@ -416,12 +291,11 @@ export default function Hero() {
                                 </div>
                             </div>
 
-                            {/* Emblem 3: Blue React Alternate (top-right) */}
                             <div className="portal-rune portal-rune-3" style={{ animation: 'rotate-counter-clockwise 50s linear infinite' }}>
                                 <div className="float-rune-3" style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                     <img
                                         src="/Design/d6.svg"
-                                        alt="Tech Emblem"
+                                        alt="React Emblem"
                                         style={{
                                             width: '100%',
                                             height: '100%',
@@ -432,12 +306,11 @@ export default function Hero() {
                                 </div>
                             </div>
 
-                            {/* Emblem 4: Node (bottom-right) */}
                             <div className="portal-rune portal-rune-4" style={{ animation: 'rotate-counter-clockwise 50s linear infinite' }}>
                                 <div className="float-rune-4" style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                     <img
                                         src="/Design/d9.svg"
-                                        alt="Tech Emblem"
+                                        alt="Node Emblem"
                                         style={{
                                             width: '100%',
                                             height: '100%',
@@ -449,7 +322,7 @@ export default function Hero() {
                             </div>
                         </div>
 
-                        {/* Overlay elegant golden corner glyph accents */}
+                        {/* Overlay golden corner glyph accents */}
                         <div style={{
                             position: 'absolute',
                             width: '100%',
@@ -457,85 +330,74 @@ export default function Hero() {
                             pointerEvents: 'none',
                             zIndex: 6,
                         }}>
-                            {/* Top Left glyph */}
                             <span style={{ position: 'absolute', top: '25px', left: '25px', color: '#c8762a', fontSize: '0.8rem', opacity: 0.85 }}>✦</span>
-                            {/* Top Right glyph */}
                             <span style={{ position: 'absolute', top: '25px', right: '25px', color: '#c8762a', fontSize: '0.8rem', opacity: 0.85 }}>✦</span>
-                            {/* Bottom Left glyph */}
                             <span style={{ position: 'absolute', bottom: '25px', left: '25px', color: '#c8762a', fontSize: '0.8rem', opacity: 0.85 }}>✦</span>
-                            {/* Bottom Right glyph */}
                             <span style={{ position: 'absolute', bottom: '25px', right: '25px', color: '#c8762a', fontSize: '0.8rem', opacity: 0.85 }}>✦</span>
                         </div>
                     </div>
                 </motion.div>
 
-                {/* Right Column: Title, Name, Cursive fonts, Scroll Buttons */}
+                {/* Right Column: Recruiter-First Pitch & Actions */}
                 <motion.div
                     initial={{ opacity: 0, x: 50 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
                     className="hero-text-col"
                 >
+                    {/* Hiring Availability Badge */}
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9, letterSpacing: '0.2em' }}
-                        animate={{ opacity: 1, scale: 1, letterSpacing: '0.4em' }}
-                        transition={{ duration: 1, ease: 'easeOut' }}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
                         style={{
-                            display: 'flex',
+                            display: 'inline-flex',
                             alignItems: 'center',
-                            gap: '0.6rem',
-                            marginBottom: '0.8rem',
+                            gap: '0.55rem',
+                            padding: '0.4rem 0.9rem',
+                            borderRadius: '999px',
+                            background: 'rgba(20, 14, 10, 0.55)',
+                            border: '1px solid rgba(212, 184, 116, 0.4)',
+                            marginBottom: '1.25rem',
+                            backdropFilter: 'blur(8px)',
                         }}
                     >
-                        <span style={{ color: 'var(--amber)', fontSize: '0.8rem', opacity: 0.85 }}>✦</span>
+                        <span className="live-pulse-dot" />
                         <span style={{
                             fontFamily: 'var(--font-mono)',
-                            fontSize: '0.9rem',
-                            color: '#d4b874',
-                            fontWeight: 600,
+                            fontSize: '0.72rem',
+                            color: '#faf5e9',
+                            letterSpacing: '0.08em',
                             textTransform: 'uppercase',
+                            fontWeight: 600,
                         }}>
-                            PORTFOLIO
+                            Open to SDE &amp; Full-Stack Roles
                         </span>
-                        <span style={{ color: 'var(--amber)', fontSize: '0.8rem', opacity: 0.85 }}>✦</span>
                     </motion.div>
 
-                    {/* Staggered animated name letters with premium metallic gradients and hover pop/glow */}
-                    <div className="hero-name-container" style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', marginBottom: '2rem' }}>
-                        {/* First Name: Mayank */}
+                    {/* Staggered Name */}
+                    <div className="hero-name-container" style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem', marginBottom: '1.25rem' }}>
                         <motion.div
                             variants={firstNameContainer}
                             initial="hidden"
                             animate="visible"
-                            style={{
-                                display: 'flex',
-                                gap: '0.04em',
-                                margin: 0,
-                                lineHeight: 1.15,
-                                paddingBottom: '0.15em',
-                            }}
+                            style={{ display: 'flex', gap: '0.04em', margin: 0, lineHeight: 1.1, paddingBottom: '0.1em' }}
                         >
                             {firstName.map((letter, index) => (
                                 <motion.span
                                     key={index}
                                     variants={letterAnim}
                                     className="name-letter"
-                                    whileHover={{
-                                        scale: 1.2,
-                                        y: -10,
-                                        filter: 'drop-shadow(0 0 15px rgba(212,184,116,0.9))',
-                                        transition: { duration: 0.1, type: 'spring', stiffness: 300 }
-                                    }}
+                                    whileHover={{ scale: 1.15, y: -6, transition: { duration: 0.1 } }}
                                     style={{
                                         fontFamily: 'var(--font-display)',
-                                        fontSize: 'clamp(3.5rem, 7vw, 6.5rem)',
+                                        fontSize: 'clamp(3.3rem, 6.8vw, 6.2rem)',
                                         fontWeight: 900,
                                         display: 'inline-block',
                                         cursor: 'default',
                                         background: 'linear-gradient(135deg, #faf5e9 0%, #f9f7f3ff 50%, #d4b874 100%)',
                                         WebkitBackgroundClip: 'text',
                                         WebkitTextFillColor: 'transparent',
-                                        textShadow: '0 0 30px rgba(250, 245, 233, 0.05)',
                                         userSelect: 'none',
                                     }}
                                 >
@@ -544,40 +406,27 @@ export default function Hero() {
                             ))}
                         </motion.div>
 
-                        {/* Last Name: Kumar */}
                         <motion.div
                             variants={lastNameContainer}
                             initial="hidden"
                             animate="visible"
-                            style={{
-                                display: 'flex',
-                                gap: '0.04em',
-                                margin: 0,
-                                lineHeight: 0.95,
-                                paddingBottom: '0.15em',
-                            }}
+                            style={{ display: 'flex', gap: '0.04em', margin: 0, lineHeight: 0.95, paddingBottom: '0.1em' }}
                         >
                             {lastName.map((letter, index) => (
                                 <motion.span
                                     key={index}
                                     variants={letterAnim}
                                     className="name-letter"
-                                    whileHover={{
-                                        scale: 1.2,
-                                        y: -10,
-                                        filter: 'drop-shadow(0 0 15px rgba(212,184,116,0.9))',
-                                        transition: { duration: 0.1, type: 'spring', stiffness: 300 }
-                                    }}
+                                    whileHover={{ scale: 1.15, y: -6, transition: { duration: 0.1 } }}
                                     style={{
                                         fontFamily: 'var(--font-display)',
-                                        fontSize: 'clamp(3.5rem, 7vw, 6.5rem)',
+                                        fontSize: 'clamp(3.3rem, 6.8vw, 6.2rem)',
                                         fontWeight: 900,
                                         display: 'inline-block',
                                         cursor: 'default',
                                         background: 'linear-gradient(135deg, #d4b874 0%, #f2ede8ff 50%, #b8860b 100%)',
                                         WebkitBackgroundClip: 'text',
                                         WebkitTextFillColor: 'transparent',
-                                        textShadow: '0 0 30px rgba(212, 184, 116, 0.05)',
                                         userSelect: 'none',
                                     }}
                                 >
@@ -587,92 +436,164 @@ export default function Hero() {
                         </motion.div>
                     </div>
 
-                    {/* Enhanced Tagline */}
-                    {/* Enhanced Dynamic Tagline (Running Text) */}
+                    {/* Dynamic Role */}
                     <motion.div
-                        initial={{ opacity: 0, y: 15 }}
+                        initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.95 }}
+                        transition={{ duration: 0.7, delay: 0.7 }}
                         className="hero-tagline"
                         style={{
                             fontFamily: 'var(--font-mono)',
-                            fontSize: '1.1rem',
+                            fontSize: '1.05rem',
                             color: '#b8a07c',
-                            letterSpacing: '0.05em',
-                            marginBottom: '2.5rem',
+                            letterSpacing: '0.03em',
+                            marginBottom: '1rem',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '0.6rem',
                             flexWrap: 'wrap',
-                            minHeight: '2.2rem',
+                            minHeight: '2rem',
                         }}
                     >
-                        <span style={{ color: '#c8762a', opacity: 0.85 }}>✦</span>
+                        <span style={{ color: '#c8762a' }}>▸</span>
                         <TypingText />
                     </motion.div>
 
-                    {/* Parchment scroll style CTA buttons using d11.svg and d10.svg */}
-                    <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }} className="hero-ctas">
+                    {/* Clear Value Proposition */}
+                    <motion.p
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.7, delay: 0.85 }}
+                        style={{
+                            fontFamily: 'var(--font-body)',
+                            fontSize: '1rem',
+                            color: 'rgba(250, 245, 233, 0.86)',
+                            lineHeight: 1.65,
+                            maxWidth: '580px',
+                            marginBottom: '1.4rem',
+                        }}
+                    >
+                        Full-Stack Engineer building scalable MERN &amp; TypeScript applications, secure JWT/RBAC APIs, and production web systems — backed by strong competitive programming fundamentals.
+                    </motion.p>
+
+                    {/* Recruiter Proof Chips */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.7, delay: 0.95 }}
+                        style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            gap: '0.55rem',
+                            marginBottom: '2rem',
+                        }}
+                    >
+                        {QUICK_HIGHLIGHTS.map((item) => (
+                            <span
+                                key={item}
+                                style={{
+                                    padding: '0.32rem 0.72rem',
+                                    borderRadius: '6px',
+                                    background: 'rgba(250, 245, 233, 0.08)',
+                                    border: '1px solid rgba(212, 184, 116, 0.28)',
+                                    fontFamily: 'var(--font-mono)',
+                                    fontSize: '0.7rem',
+                                    color: '#f2e6cc',
+                                }}
+                            >
+                                {item}
+                            </span>
+                        ))}
+                    </motion.div>
+
+                    {/* Crisp Recruiter CTAs */}
+                    <div
+                        className="hero-ctas"
+                        style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            alignItems: 'center',
+                            gap: '0.9rem',
+                        }}
+                    >
                         <a
-                            href="/Mayank_kumar_Resume.pdf"
+                            href="/Mayank_Kumar_Resume.pdf"
                             download="Mayank_Kumar_Resume.pdf"
-                            className="hero-parchment-btn"
                             style={{
                                 display: 'inline-flex',
                                 alignItems: 'center',
-                                justifyContent: 'center',
-                                width: '220px',
-                                height: '70px',
-                                background: "url('/Design/d11.svg') no-repeat 52% 32%",
-                                backgroundSize: '500% 500%',
-                                fontFamily: 'var(--font-display)',
-                                fontSize: '1.1rem',
-                                fontWeight: 800,
-                                color: '#2c1810',
+                                gap: '0.5rem',
+                                padding: '0.85rem 1.5rem',
+                                borderRadius: '8px',
+                                background: 'linear-gradient(135deg, #c8762a 0%, #e09840 100%)',
+                                color: '#fffdf8',
+                                fontFamily: 'var(--font-body)',
+                                fontSize: '0.9rem',
+                                fontWeight: 700,
                                 textDecoration: 'none',
-                                textTransform: 'uppercase',
-                                letterSpacing: '0.08em',
-                                cursor: 'pointer',
+                                boxShadow: '0 8px 24px rgba(200, 118, 42, 0.35)',
+                                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
                             }}
                         >
-                            RESUME
+                            <Download size={16} /> Download Resume
                         </a>
+
                         <a
-                            href="mailto:mayank01082005@gmail.com"
-                            className="hero-parchment-btn"
+                            href="#contact"
                             style={{
                                 display: 'inline-flex',
                                 alignItems: 'center',
-                                justifyContent: 'center',
-                                width: '220px',
-                                height: '70px',
-                                background: "url('/Design/d11.svg') no-repeat 52% 32%",
-                                backgroundSize: '500% 500%',
-                                fontFamily: 'var(--font-display)',
-                                fontSize: '1.1rem',
-                                fontWeight: 800,
-                                color: '#2c1810',
+                                gap: '0.5rem',
+                                padding: '0.85rem 1.4rem',
+                                borderRadius: '8px',
+                                background: 'rgba(250, 245, 233, 0.1)',
+                                border: '1px solid rgba(250, 245, 233, 0.35)',
+                                color: '#faf5e9',
+                                fontFamily: 'var(--font-body)',
+                                fontSize: '0.9rem',
+                                fontWeight: 600,
                                 textDecoration: 'none',
-                                textTransform: 'uppercase',
-                                letterSpacing: '0.08em',
-                                cursor: 'pointer',
+                                backdropFilter: 'blur(6px)',
                             }}
                         >
-                            EMAIL ME
+                            Hire / Contact Me <ArrowRight size={15} />
                         </a>
+
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}>
+                            {[
+                                { href: 'https://github.com/mayank18500', icon: <Github size={17} />, label: 'GitHub', external: true },
+                                { href: 'https://www.linkedin.com/in/mayank-kumar-3155692a4/', icon: <Linkedin size={17} />, label: 'LinkedIn', external: true },
+                                { href: 'mailto:mayank01082005@gmail.com', icon: <Mail size={17} />, label: 'Email', external: false },
+                                { href: '#coding-matrix', icon: <BarChart3 size={17} />, label: 'Live Stats', external: false },
+                            ].map((s) => (
+                                <a
+                                    key={s.label}
+                                    href={s.href}
+                                    target={s.external ? '_blank' : undefined}
+                                    rel={s.external ? 'noopener noreferrer' : undefined}
+                                    aria-label={s.label}
+                                    title={s.label}
+                                    style={{
+                                        width: '42px',
+                                        height: '42px',
+                                        borderRadius: '8px',
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        background: 'rgba(250, 245, 233, 0.08)',
+                                        border: '1px solid rgba(212, 184, 116, 0.3)',
+                                        color: '#faf5e9',
+                                        textDecoration: 'none',
+                                        transition: 'all 0.2s ease',
+                                    }}
+                                >
+                                    {s.icon}
+                                </a>
+                            ))}
+                        </div>
                     </div>
                 </motion.div>
             </div>
-
-            {/* Bottom border roll ornament style */}
-            <div style={{
-                position: 'absolute',
-                bottom: 0,
-                left: 0,
-                right: 0,
-                height: '24px',
-                zIndex: 3,
-            }} />
         </section>
     )
 }

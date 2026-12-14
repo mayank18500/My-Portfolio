@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
-import { motion, AnimatePresence, useInView } from 'framer-motion'
-import { Mail, Send, CheckCircle, AlertCircle, Sparkles, Clock, Globe } from 'lucide-react'
+import { motion, useInView } from 'framer-motion'
+import { Mail, Send, CheckCircle, AlertCircle, Clock, Globe, Copy, Check, Download, Github, Linkedin } from 'lucide-react'
 import emailjs from '@emailjs/browser'
 
 const EMAILJS_SERVICE = import.meta.env.VITE_EMAILJS_SERVICE || 'YOUR_SERVICE_ID'
@@ -65,6 +65,17 @@ export default function Contact() {
 
     const [formData, setFormData] = useState({ name: '', email: '', message: '' })
     const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+    const [copiedEmail, setCopiedEmail] = useState(false)
+
+    const copyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText('mayank01082005@gmail.com')
+            setCopiedEmail(true)
+            setTimeout(() => setCopiedEmail(false), 2000)
+        } catch {
+            // ignore clipboard errors
+        }
+    }
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }))
@@ -116,7 +127,7 @@ export default function Contact() {
 
                 {/* Custom Section Header */}
                 <div style={{ marginBottom: '4rem', textAlign: 'center', position: 'relative', zIndex: 2 }}>
-                    <p className="section-label" style={{ marginBottom: '0.5rem' }}>06. communion</p>
+                    <p className="section-label" style={{ marginBottom: '0.5rem' }}>07. contact</p>
                     <div className="section-divider" style={{ margin: '0 auto 1.5rem auto', maxWidth: '280px' }} />
                     <h2 style={{
                         fontFamily: 'var(--font-display)',
@@ -126,7 +137,7 @@ export default function Contact() {
                         fontStyle: 'italic',
                         letterSpacing: '0.01em'
                     }}>
-                        Sigil of Direct Communion
+                        Let&apos;s Work Together
                     </h2>
                     <p style={{
                         fontFamily: 'var(--font-body)',
@@ -137,7 +148,7 @@ export default function Contact() {
                         lineHeight: 1.65,
                         fontWeight: 500
                     }}>
-                        Dispatch an encrypted alchemical signal directly to my ledger. Let us build performant digital logic systems together.
+                        Open to full-time SDE &amp; Full-Stack roles, internships, and engineering collaborations. Reach out directly or grab my resume below.
                     </p>
                 </div>
 
@@ -222,20 +233,52 @@ export default function Contact() {
                                     marginBottom: '0.3rem',
                                     textAlign: 'center'
                                 }}>
-                                    Summons Channels
+                                    Direct Channels
                                 </h4>
 
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                                     {[
-                                        { icon: <Mail size={14} />, label: 'Email', val: <a href="mailto:mayank01082005@gmail.com" style={{ color: 'inherit', textDecoration: 'underline' }}>mayank01082005@gmail.com</a> },
-                                        { icon: <Clock size={14} />, label: 'Speed', val: '< 24 Hours Response' },
-                                        { icon: <Globe size={14} />, label: 'Territory', val: 'Remote / Global pacts' },
-                                        { icon: <Sparkles size={14} />, label: 'Aura', val: 'Actively Summoning Code' }
+                                        {
+                                            icon: <Mail size={14} />,
+                                            label: 'Email',
+                                            val: (
+                                                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                                                    <a href="mailto:mayank01082005@gmail.com" style={{ color: 'inherit', textDecoration: 'underline' }}>
+                                                        mayank01082005@gmail.com
+                                                    </a>
+                                                    <button
+                                                        type="button"
+                                                        onClick={copyEmail}
+                                                        aria-label="Copy email address"
+                                                        title="Copy email"
+                                                        style={{
+                                                            background: 'var(--amber-pale)',
+                                                            border: '1px solid var(--border-amber)',
+                                                            borderRadius: '6px',
+                                                            padding: '0.2rem 0.4rem',
+                                                            cursor: 'pointer',
+                                                            color: 'var(--amber)',
+                                                            display: 'inline-flex',
+                                                            alignItems: 'center',
+                                                            gap: '0.25rem',
+                                                            fontSize: '0.66rem',
+                                                            fontFamily: 'var(--font-mono)',
+                                                        }}
+                                                    >
+                                                        {copiedEmail ? <><Check size={11} /> Copied</> : <Copy size={11} />}
+                                                    </button>
+                                                </span>
+                                            )
+                                        },
+                                        { icon: <Clock size={14} />, label: 'Response', val: '< 24 Hours' },
+                                        { icon: <Globe size={14} />, label: 'Work Mode', val: 'India · Remote / Relocate' },
                                     ].map((stat, idx) => (
                                         <div key={idx} style={{
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'space-between',
+                                            gap: '0.75rem',
+                                            flexWrap: 'wrap',
                                             fontSize: '0.86rem',
                                             fontFamily: 'var(--font-body)',
                                             fontWeight: 500,
@@ -254,6 +297,50 @@ export default function Contact() {
                                             <span style={{ fontWeight: 700, color: 'var(--brown-dark)' }}>{stat.val}</span>
                                         </div>
                                     ))}
+                                </div>
+
+                                {/* Recruiter Quick Actions */}
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem', marginTop: '0.5rem', justifyContent: 'center' }}>
+                                    <a
+                                        href="/Mayank_Kumar_Resume.pdf"
+                                        download="Mayank_Kumar_Resume.pdf"
+                                        style={{
+                                            display: 'inline-flex', alignItems: 'center', gap: '0.35rem',
+                                            padding: '0.42rem 0.85rem', borderRadius: '999px',
+                                            background: 'var(--amber)', color: '#fff', textDecoration: 'none',
+                                            fontFamily: 'var(--font-mono)', fontSize: '0.7rem', fontWeight: 700,
+                                        }}
+                                    >
+                                        <Download size={12} /> Resume PDF
+                                    </a>
+                                    <a
+                                        href="https://github.com/mayank18500"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        style={{
+                                            display: 'inline-flex', alignItems: 'center', gap: '0.35rem',
+                                            padding: '0.42rem 0.85rem', borderRadius: '999px',
+                                            border: '1px solid var(--border-amber)', background: 'var(--amber-pale)',
+                                            color: 'var(--amber)', textDecoration: 'none',
+                                            fontFamily: 'var(--font-mono)', fontSize: '0.7rem', fontWeight: 700,
+                                        }}
+                                    >
+                                        <Github size={12} /> GitHub
+                                    </a>
+                                    <a
+                                        href="https://www.linkedin.com/in/mayank-kumar-3155692a4/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        style={{
+                                            display: 'inline-flex', alignItems: 'center', gap: '0.35rem',
+                                            padding: '0.42rem 0.85rem', borderRadius: '999px',
+                                            border: '1px solid var(--border-amber)', background: 'var(--amber-pale)',
+                                            color: 'var(--amber)', textDecoration: 'none',
+                                            fontFamily: 'var(--font-mono)', fontSize: '0.7rem', fontWeight: 700,
+                                        }}
+                                    >
+                                        <Linkedin size={12} /> LinkedIn
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -294,7 +381,7 @@ export default function Contact() {
                                 paddingBottom: '0.6rem',
                                 marginBottom: '1.5rem'
                             }}>
-                                Incantation of communion
+                                Send a Message
                             </h3>
 
                             <form ref={formRef} onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem', position: 'relative', zIndex: 2 }}>
@@ -371,7 +458,7 @@ export default function Contact() {
                                         name="message"
                                         value={formData.message}
                                         onChange={handleChange}
-                                        placeholder="Type Your Runic Message Description..."
+                                        placeholder="Share role details, interview availability, or project scope..."
                                         rows={4}
                                         required
                                         style={{
@@ -418,12 +505,12 @@ export default function Contact() {
                                         cursor: status === 'idle' ? 'pointer' : 'default'
                                     }}
                                 >
-                                    {status === 'idle' && (<><Send size={15} /> Dispatch incantation</>)}
+                                    {status === 'idle' && (<><Send size={15} /> Send Message</>)}
                                     {status === 'sending' && (
-                                        <><motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }} style={{ width: 15, height: 15, border: '2px solid currentColor', borderTopColor: 'transparent', borderRadius: '50%' }} /> Dispatching...</>
+                                        <><motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }} style={{ width: 15, height: 15, border: '2px solid currentColor', borderTopColor: 'transparent', borderRadius: '50%' }} /> Sending...</>
                                     )}
-                                    {status === 'success' && (<><CheckCircle size={15} /> Message dispatched successfully!</>)}
-                                    {status === 'error' && (<><AlertCircle size={15} /> Connection failed — Summons by email</>)}
+                                    {status === 'success' && (<><CheckCircle size={15} /> Message sent successfully!</>)}
+                                    {status === 'error' && (<><AlertCircle size={15} /> Failed to send — please email directly</>)}
                                 </motion.button>
                             </form>
                         </div>

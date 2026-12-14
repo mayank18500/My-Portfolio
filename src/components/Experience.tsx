@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { Award, X } from 'lucide-react'
+import { Award, ExternalLink, FileText, X } from 'lucide-react'
 
 // Concentric SVG Dashed Orbit Ring for Certification hover states
 const CertificateOrbit = () => (
@@ -17,20 +17,7 @@ const CertificateOrbit = () => (
     }} />
 )
 
-// Vintage filigree corner frames helper
-const CornerOrnaments = () => (
-    <>
-        <div style={{ position: 'absolute', top: '8px', left: '8px', width: '20px', height: '20px', borderTop: '2px solid var(--amber)', borderLeft: '2px solid var(--amber)', pointerEvents: 'none', opacity: 0.6 }} />
-        <div style={{ position: 'absolute', top: '13px', left: '13px', width: '3px', height: '3px', background: 'var(--gold)', borderRadius: '50%', pointerEvents: 'none', opacity: 0.6 }} />
-        <div style={{ position: 'absolute', top: '8px', right: '8px', width: '20px', height: '20px', borderTop: '2px solid var(--amber)', borderRight: '2px solid var(--amber)', pointerEvents: 'none', opacity: 0.6 }} />
-        <div style={{ position: 'absolute', top: '13px', right: '13px', width: '3px', height: '3px', background: 'var(--gold)', borderRadius: '50%', pointerEvents: 'none', opacity: 0.6 }} />
-        <div style={{ position: 'absolute', bottom: '8px', left: '8px', width: '20px', height: '20px', borderBottom: '2px solid var(--amber)', borderLeft: '2px solid var(--amber)', pointerEvents: 'none', opacity: 0.6 }} />
-        <div style={{ position: 'absolute', bottom: '13px', left: '13px', width: '3px', height: '3px', background: 'var(--gold)', borderRadius: '50%', pointerEvents: 'none', opacity: 0.6 }} />
-        <div style={{ position: 'absolute', bottom: '8px', right: '8px', width: '20px', height: '20px', borderBottom: '2px solid var(--amber)', borderRight: '2px solid var(--amber)', pointerEvents: 'none', opacity: 0.6 }} />
-        <div style={{ position: 'absolute', bottom: '13px', right: '13px', width: '3px', height: '3px', background: 'var(--gold)', borderRadius: '50%', pointerEvents: 'none', opacity: 0.6 }} />
-    </>
-)
-
+// Section Experience & Certifications
 export default function Experience() {
     const sectionRef = useRef<HTMLDivElement>(null)
     const inView = useInView(sectionRef, { once: true, margin: '-100px' })
@@ -39,6 +26,9 @@ export default function Experience() {
     const certs = [
         { title: 'IQVenus SDE Internship', link: '/certificates/IQVenus_Intern.jpeg' },
         { title: 'IDE Bootcamp by IIT Guwahati', link: '/certificates/IDEBootcamp.jpeg' },
+        { title: 'CEMK CP Rank 8', link: '/certificates/CEMK_certi.pdf' },
+        { title: 'JU CP Contest Finalist', link: '/certificates/JU_CP_certi_round1.jpg' },
+        { title: 'Wadhwani Foundation', link: '/certificates/wadhwani_foundation.pdf' },
         { title: 'Full Stack Web Development' }
     ]
 
@@ -90,7 +80,7 @@ export default function Experience() {
 
                 {/* Custom Section Header */}
                 <div style={{ marginBottom: '4rem', textAlign: 'center', position: 'relative', zIndex: 2 }}>
-                    <p className="section-label" style={{ marginBottom: '0.5rem' }}>04. chronology</p>
+                    <p className="section-label" style={{ marginBottom: '0.5rem' }}>03. experience</p>
                     <div className="section-divider" style={{ margin: '0 auto 1.5rem auto', maxWidth: '280px' }} />
                     <h2 style={{
                         fontFamily: 'var(--font-display)',
@@ -100,7 +90,7 @@ export default function Experience() {
                         fontStyle: 'italic',
                         letterSpacing: '0.01em'
                     }}>
-                        Chronology of the Constructor
+                        Experience &amp; Certifications
                     </h2>
                     <p style={{
                         fontFamily: 'var(--font-body)',
@@ -111,7 +101,7 @@ export default function Experience() {
                         lineHeight: 1.65,
                         fontWeight: 500
                     }}>
-                        Reviewing my aligned professional sum, industrial pacts, and verified technical credentials.
+                        Engineering internships, technical leadership, and verified contest &amp; bootcamp credentials.
                     </p>
                 </div>
 
@@ -315,6 +305,7 @@ export default function Experience() {
                         }} className="skills-grid">
                             {certs.map((c, i) => {
                                 const isLink = Boolean(c.link);
+                                const isPdf = Boolean(c.link?.toLowerCase().endsWith('.pdf'));
                                 return (
                                     <motion.div
                                         onClick={() => isLink && c.link && setSelectedImage(c.link)}
@@ -363,7 +354,9 @@ export default function Experience() {
                                         <div style={{
                                             width: '100%',
                                             height: '115px',
-                                            background: isLink && c.link ? `url(${c.link}) center/cover no-repeat` : 'linear-gradient(135deg, #f5e3b5 0%, #ecd59f 50%, #d8b874 100%)',
+                                            background: isLink && c.link && !isPdf
+                                                ? `url(${c.link}) center/cover no-repeat`
+                                                : 'linear-gradient(135deg, #f5e3b5 0%, #ecd59f 50%, #d8b874 100%)',
                                             display: 'flex',
                                             flexDirection: 'column',
                                             alignItems: 'center',
@@ -372,10 +365,14 @@ export default function Experience() {
                                             position: 'relative',
                                             overflow: 'hidden',
                                         }}>
-                                            {(!isLink || !c.link) && (
+                                            {(!isLink || !c.link || isPdf) && (
                                                 <>
                                                     <CertificateOrbit />
-                                                    <Award size={32} color="var(--terracotta)" style={{ filter: 'drop-shadow(0 2px 4px rgba(92,51,23,0.18))', zIndex: 1 }} />
+                                                    {isPdf ? (
+                                                        <FileText size={32} color="var(--terracotta)" style={{ filter: 'drop-shadow(0 2px 4px rgba(92,51,23,0.18))', zIndex: 1 }} />
+                                                    ) : (
+                                                        <Award size={32} color="var(--terracotta)" style={{ filter: 'drop-shadow(0 2px 4px rgba(92,51,23,0.18))', zIndex: 1 }} />
+                                                    )}
                                                     <span style={{
                                                         fontFamily: 'var(--font-mono)',
                                                         fontSize: '0.58rem',
@@ -387,7 +384,7 @@ export default function Experience() {
                                                         zIndex: 1,
                                                         userSelect: 'none'
                                                     }}>
-                                                        Credential
+                                                        {isPdf ? 'PDF Certificate' : 'Credential'}
                                                     </span>
                                                 </>
                                             )}
@@ -453,13 +450,41 @@ export default function Experience() {
                             onClick={(e) => e.stopPropagation()}
                             style={{
                                 position: 'relative',
+                                width: selectedImage.toLowerCase().endsWith('.pdf') ? 'min(900px, 92vw)' : 'auto',
                                 maxWidth: '90vw',
                                 maxHeight: '90vh',
                                 borderRadius: '12px',
                                 overflow: 'hidden',
                                 boxShadow: '0 24px 60px rgba(0,0,0,0.5)',
+                                background: selectedImage.toLowerCase().endsWith('.pdf') ? '#ffffff' : 'transparent',
                             }}
                         >
+                            {selectedImage.toLowerCase().endsWith('.pdf') && (
+                                <a
+                                    href={selectedImage}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    style={{
+                                        position: 'absolute',
+                                        top: '1rem',
+                                        right: '4rem',
+                                        background: 'rgba(0,0,0,0.6)',
+                                        color: 'white',
+                                        textDecoration: 'none',
+                                        borderRadius: '999px',
+                                        padding: '0.45rem 0.85rem',
+                                        fontSize: '0.75rem',
+                                        fontFamily: 'var(--font-mono)',
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '0.35rem',
+                                        zIndex: 10,
+                                        backdropFilter: 'blur(4px)'
+                                    }}
+                                >
+                                    Open PDF <ExternalLink size={13} />
+                                </a>
+                            )}
                             <button
                                 onClick={() => setSelectedImage(null)}
                                 style={{
@@ -482,18 +507,31 @@ export default function Experience() {
                             >
                                 <X size={24} />
                             </button>
-                            <img
-                                src={selectedImage}
-                                alt="Certificate"
-                                style={{
-                                    width: 'auto',
-                                    height: 'auto',
-                                    maxWidth: '100%',
-                                    maxHeight: '90vh',
-                                    display: 'block',
-                                    objectFit: 'contain'
-                                }}
-                            />
+                            {selectedImage.toLowerCase().endsWith('.pdf') ? (
+                                <iframe
+                                    src={selectedImage}
+                                    title="Certificate PDF"
+                                    style={{
+                                        width: '100%',
+                                        height: '82vh',
+                                        border: 'none',
+                                        display: 'block',
+                                    }}
+                                />
+                            ) : (
+                                <img
+                                    src={selectedImage}
+                                    alt="Certificate"
+                                    style={{
+                                        width: 'auto',
+                                        height: 'auto',
+                                        maxWidth: '100%',
+                                        maxHeight: '90vh',
+                                        display: 'block',
+                                        objectFit: 'contain'
+                                    }}
+                                />
+                            )}
                         </motion.div>
                     </motion.div>
                 )}
