@@ -464,6 +464,7 @@ export default function Hero() {
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.7, delay: 0.85 }}
+                        className="hero-desc"
                         style={{
                             fontFamily: 'var(--font-body)',
                             fontSize: '1rem',
@@ -481,6 +482,7 @@ export default function Hero() {
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.7, delay: 0.95 }}
+                        className="hero-proof-chips"
                         style={{
                             display: 'flex',
                             flexWrap: 'wrap',
@@ -519,6 +521,7 @@ export default function Hero() {
                         <a
                             href="/Mayank_Kumar_Resume.pdf"
                             download="Mayank_Kumar_Resume.pdf"
+                            className="hero-primary-cta"
                             style={{
                                 display: 'inline-flex',
                                 alignItems: 'center',
@@ -540,6 +543,7 @@ export default function Hero() {
 
                         <a
                             href="#contact"
+                            className="hero-secondary-cta"
                             style={{
                                 display: 'inline-flex',
                                 alignItems: 'center',
@@ -559,7 +563,7 @@ export default function Hero() {
                             Hire / Contact Me <ArrowRight size={15} />
                         </a>
 
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}>
+                        <div className="hero-social-row" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}>
                             {[
                                 { href: 'https://github.com/mayank18500', icon: <Github size={17} />, label: 'GitHub', external: true },
                                 { href: 'https://www.linkedin.com/in/mayank-kumar-3155692a4/', icon: <Linkedin size={17} />, label: 'LinkedIn', external: true },

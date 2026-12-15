@@ -987,112 +987,104 @@ body::before {
 
 @media (max-width: 968px) {
   .hero-library-bg {
-    height: 100dvh !important;
+    height: auto !important;
     min-height: 100dvh !important;
-    overflow: hidden !important;
-    padding: 3.5rem 1rem 0.5rem !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+    padding: 5.75rem 1.25rem 3rem !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    background-size: 100% 100% !important;
-    /* Stretch SVG exactly to fill the entire mobile/tablet view without cropping */
+    background-size: cover !important;
   }
 
   .featured-project-grid {
     grid-template-columns: 1fr !important;
-    gap: 1rem !important;
+    gap: 2.25rem !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
     align-items: center !important;
-    height: 100% !important;
     width: 100% !important;
   }
 
   .hero-text-col {
-    align-items: center;
-    text-align: center;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
     padding-bottom: 0 !important;
-    margin-top: 0.5rem;
+    width: 100% !important;
+  }
+
+  .hero-tagline {
+    justify-content: center !important;
+  }
+
+  .hero-proof-chips {
+    justify-content: center !important;
   }
 
   .hero-ctas {
     display: flex !important;
     flex-direction: row !important;
-    flex-wrap: nowrap !important;
+    flex-wrap: wrap !important;
     justify-content: center !important;
     align-items: center !important;
-    gap: 0.0rem !important;
+    gap: 0.75rem !important;
     width: 100% !important;
   }
 
   .hero-portal-col {
-    min-height: 340px;
+    min-height: 300px;
+    display: flex !important;
     align-items: center;
     justify-content: center;
+    margin-top: 0.5rem;
   }
 
   .celestial-portal-container {
-    width: 340px;
-    height: 340px;
+    width: 300px;
+    height: 300px;
     margin: 0 auto;
   }
 
   .portal-rune {
-    width: 220px;
-    height: 220px;
+    width: 195px;
+    height: 195px;
   }
 
   .portal-rune-1 {
-    top: -60px;
-    left: -60px;
+    top: -52px;
+    left: -52px;
   }
 
   .portal-rune-2 {
-    bottom: -60px;
-    left: -60px;
+    bottom: -52px;
+    left: -52px;
   }
 
   .portal-rune-3 {
-    top: -60px;
-    right: -60px;
+    top: -52px;
+    right: -52px;
   }
 
   .portal-rune-4 {
-    bottom: -75px;
-    right: -75px;
+    bottom: -66px;
+    right: -66px;
   }
 
-  .hero-corner-scroll-top {
-    width: 250px;
-    height: 250px;
-    top: -25px;
-  }
-
-  .hero-corner-scroll-bottom-l {
-    width: 250px;
-    height: 250px;
-    bottom: -140px;
-  }
-
-  .hero-corner-scroll-bottom-r {
-    width: 250px;
-    height: 250px;
-    bottom: -140px;
-  }
-
-  /* Force first and last name to render side-by-side in a single line on mobile/tablet viewports */
+  /* Force first and last name to render side-by-side cleanly on mobile/tablet */
   .hero-name-container {
     display: flex !important;
     flex-direction: row !important;
-    flex-wrap: nowrap !important;
+    flex-wrap: wrap !important;
     justify-content: center !important;
     align-items: center !important;
-    gap: 0.38em !important;
-    margin-bottom: 0.6rem !important;
+    gap: 0.42em !important;
+    margin-bottom: 0.85rem !important;
   }
 
-  /* Apply responsive scaling to first and last name font size */
   .hero-name-container div {
     display: flex !important;
     flex-direction: row !important;
@@ -1100,99 +1092,97 @@ body::before {
   }
 
   .name-letter {
-    font-size: clamp(2.2rem, 6.2vw, 3.6rem) !important;
+    font-size: clamp(2.15rem, 6.8vw, 3.4rem) !important;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .hero-library-bg {
-    padding: 2.2rem 0.5rem 0.5rem !important;
+    padding: 5.25rem 1rem 2.5rem !important;
+  }
+
+  .featured-project-grid {
+    gap: 1.75rem !important;
   }
 
   .hero-portal-col {
-    min-height: 165px !important;
+    min-height: 215px !important;
   }
 
   .celestial-portal-container {
-    width: 165px !important;
-    height: 165px !important;
+    width: 210px !important;
+    height: 210px !important;
   }
 
   .portal-rune {
-    width: 115px !important;
-    height: 115px !important;
+    width: 132px !important;
+    height: 132px !important;
   }
 
   .portal-rune-1 {
-    top: -30px;
-    left: -30px;
+    top: -34px;
+    left: -34px;
   }
 
   .portal-rune-2 {
-    bottom: -30px;
-    left: -30px;
+    bottom: -34px;
+    left: -34px;
   }
 
   .portal-rune-3 {
-    top: -30px;
-    right: -30px;
+    top: -34px;
+    right: -34px;
   }
 
   .portal-rune-4 {
-    bottom: -40px;
-    right: -40px;
+    bottom: -44px;
+    right: -44px;
   }
 
-  .hero-corner-scroll-top {
-    width: 110px !important;
-    height: 110px !important;
-    top: -10px !important;
-  }
-
-  .hero-corner-scroll-bottom-l,
-  .hero-corner-scroll-bottom-r {
-    display: none !important;
-    /* Hide corner scrolls on mobile to maximize page height and avoid scroll triggers */
-  }
-
-  /* Compress tagline and spacing to fit screen comfortably */
   .hero-tagline {
-    margin-bottom: 1rem !important;
-    font-size: 0.82rem !important;
-    min-height: 1.8rem !important;
+    margin-bottom: 0.85rem !important;
+    font-size: 0.88rem !important;
+    min-height: 1.6rem !important;
   }
 
-  /* Responsive font sizes for name letters to keep "Mayank Kumar" perfectly in a single line */
+  .hero-desc {
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 1.1rem !important;
+  }
+
   .name-letter {
-    font-size: clamp(1.4rem, 6vw, 1.8rem) !important;
+    font-size: clamp(1.75rem, 7.6vw, 2.35rem) !important;
   }
 
-  /* Side-by-side buttons on mobile to save critical vertical height */
   .hero-ctas {
-    gap: 0.5rem !important;
+    gap: 0.65rem !important;
   }
 
-  .hero-parchment-btn {
-    width: 132px !important;
-    height: 44px !important;
-    font-size: 0.78rem !important;
-    letter-spacing: 0.05em !important;
+  .hero-primary-cta,
+  .hero-secondary-cta {
+    flex: 1 1 calc(50% - 0.35rem);
+    justify-content: center !important;
+    padding: 0.78rem 0.9rem !important;
+    font-size: 0.84rem !important;
+    white-space: nowrap;
+  }
+
+  .hero-social-row {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.15rem;
   }
 }
 
-@media (max-width: 365px) {
+@media (max-width: 375px) {
   .name-letter {
-    font-size: clamp(1.15rem, 5.5vw, 1.35rem) !important;
+    font-size: clamp(1.5rem, 7.2vw, 1.85rem) !important;
   }
 
-  .hero-ctas {
-    gap: 0.35rem !important;
-  }
-
-  .hero-parchment-btn {
-    width: 118px !important;
-    height: 40px !important;
-    font-size: 0.72rem !important;
+  .hero-primary-cta,
+  .hero-secondary-cta {
+    flex: 1 1 100%;
   }
 }
 
